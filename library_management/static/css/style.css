@@ -1,0 +1,139 @@
+/* General Body */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff8dc; /* light yellow background */
+    color: #000;
+}
+
+/* Header */
+header {
+    background-color: #ffcc00; /* yellow */
+    color: black;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+header nav a {
+    color: black;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #ffcc00; /* yellow */
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+/* Buttons */
+.btn {
+    background-color: #222;
+    color: #ffcc00;
+    padding: 10px 20px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #000;
+}
+
+/* Sections */
+section {
+    padding: 20px 40px;
+}
+
+.hero, .about, .services, .dashboard, .login-section {
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.card {
+    background-color: #ffeb99;
+    border: 1px solid #000;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table, th, td {
+    border: 1px solid #000;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+/* Flash messages */
+.flash-messages p {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.flash-messages .success { background-color: #ccffcc; color: #006600; }
+.flash-messages .danger { background-color: #ffcccc; color: #990000; }
+.flash-messages .info { background-color: #cce5ff; color: #004085; }
+
+/* Forms */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #fff3cc;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+form .form-group {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+form input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #000;
+    border-radius: 3px;
+}
+
+form button {
+    width: 100%;
+}

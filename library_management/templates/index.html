@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>Welcome to the Library Management System</h2>
+    <p>Manage books, track issues, and explore knowledge with ease.</p>
+    {% if not current_user.is_authenticated %}
+        <a class="btn" href="{{ url_for('auth.login') }}">Login to Continue</a>
+    {% endif %}
+</section>
+
+<section class="features">
+    <div class="card">
+        <h3>📚 Browse Books</h3>
+        <p>Students can view all available books by subject and availability.</p>
+    </div>
+    <div class="card">
+        <h3>📝 Manage Issues</h3>
+        <p>Librarians can track which student borrowed which book, along with due dates.</p>
+    </div>
+    <div class="card">
+        <h3>⚡ Quick Access</h3>
+        <p>Simple login system for both students and librarians with dashboards.</p>
+    </div>
+</section>
+{% endblock %}

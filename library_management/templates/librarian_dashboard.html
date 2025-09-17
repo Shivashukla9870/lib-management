@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard">
+    <h2>Welcome, Librarian {{ current_user.username }}</h2>
+
+    <h3>All Students</h3>
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.username }}</td>
+                <td>{{ student.role }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students found.</p>
+    {% endif %}
+
+    <h3>Issued Books</h3>
+    {% if issues %}
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Penalty (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>{{ issue.user.username }}</td>
+                <td>{{ issue.book.title }}</td>
+                <td>{{ issue.issue_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ issue.due_date.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    {% if issue.return_date %}
+                        {{ issue.return_date.strftime('%Y-%m-%d') }}
+                    {% else %}
+                        Not returned
+                    {% endif %}
+                </td>
+                <td>{{ issue.penalty }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No issued books found.</p>
+    {% endif %}
+
+    <h3>All Books</h3>
+    {% if books %}
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} ({{ book.subject }}) - Copies: {{ book.available_copies }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No books found in the library.</p>
+    {% endif %}
+</section>
+{% endblock %}
